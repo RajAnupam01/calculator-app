@@ -6,9 +6,10 @@ import { StatusBar } from "expo-status-bar"
 const index = () => {
 
   const [display, setDisplay] = useState("0");
-  const [expression, setExpression] = useState("")
   const [previous, setPrevious] = useState<string | null>(null);
   const [operator, setOperator] = useState<string | null>(null);
+
+  const expressionTest = previous && operator ? `${previous} ${operator}`: "";
 
   const handleNumberPress = (digit: string) => {
     if (display === "0") {
@@ -22,7 +23,6 @@ const index = () => {
   const handleOperatorPress = (op: string) => {
     setPrevious(display);
     setOperator(op);
-    setExpression(display + " " + op)
     setDisplay("0")
   }
 
@@ -51,7 +51,6 @@ const index = () => {
 
 
     setDisplay(result.toString());
-    setExpression(previous + "" + operator + "" + display + " =")
     setPrevious(null);
     setOperator(null)
   }
@@ -60,7 +59,6 @@ const index = () => {
     setDisplay("0");
     setPrevious(null);
     setOperator(null)
-    setExpression("")
   }
 
   const handleDelete = () => {
@@ -77,7 +75,7 @@ const index = () => {
       <StatusBar style='light' backgroundColor='black' />
       <View style={styles.container}>
         <View style={styles.displayContainer} >
-          <Text style={{ fontSize: 20, color: "#666" }} >{expression}</Text>
+          <Text style={{ fontSize: 20, color: "#666" }} >{expressionTest}</Text>
           <Text style={styles.displayText}>{display}</Text>
         </View>
         <View style={styles.row} >
